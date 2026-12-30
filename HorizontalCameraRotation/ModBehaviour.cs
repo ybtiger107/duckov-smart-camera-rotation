@@ -1,6 +1,4 @@
 using System;
-using System.Globalization;
-using System.IO;
 using System.Reflection;
 using Duckov.UI;
 using UnityEngine;
@@ -13,10 +11,6 @@ namespace HorizontalCameraRotation
     [DefaultExecutionOrder(10000)]
     public sealed class ModBehaviour : Duckov.Modding.ModBehaviour
     {
-        const float CenterRadius = 30f;
-        const float RotationSeconds = 0.2f;
-        const float NearRadius = 0.25f;
-        const float MaxTrackingSpeed = 540f;
         const BindingFlags PrivateInstance = BindingFlags.NonPublic | BindingFlags.Instance;
         static readonly PropertyInfo AimMousePosition =
             typeof(InputManager).GetProperty("AimMousePosition", PrivateInstance);
@@ -25,11 +19,11 @@ namespace HorizontalCameraRotation
         static readonly FieldInfo MouseDelta =
             typeof(CharacterInputControl).GetField("mouseDelta", PrivateInstance);
 
-        KeyCode rotate = KeyCode.Mouse2;
-        KeyCode reset = KeyCode.W;
-        KeyCode clockwise;
-        KeyCode counterclockwise;
-        float keyStep = 3f;
+        CameraOptions options = new CameraOptions();
+        SettingsMenu menu;
+        bool aimSupported = true;
+        bool dirty;
+        float saveAfter;
 
         GameCamera rotatingCamera;
         CharacterMainControl lockedCharacter;
@@ -46,45 +40,39 @@ namespace HorizontalCameraRotation
 
         protected override void OnAfterSetup()
         {
-            LoadOptions();
+            options = CameraOptions.Load();
             if (AimMousePosition == null || !AimMousePosition.CanWrite || AimScreenPoint == null ||
                 MouseDelta == null || MouseDelta.FieldType != typeof(Vector2))
             {
-                Debug.LogError("[HorizontalCameraRotation] Incompatible aim fields. Click rotation disabled.");
-                rotate = KeyCode.None;
+                Debug.LogError("[Smart Camera Rotation] Incompatible aim fields. Click rotation disabled.");
+                aimSupported = false;
             }
             InputSystem.onAfterUpdate += FilterMouseMotion;
             RenderPipelineManager.beginCameraRendering += OnBeginRendering;
             Camera.onPreCull += UpdateAnchor;
-            Debug.Log("[HorizontalCameraRotation] Ready");
+            menu = new SettingsMenu(info, options, OptionsChanged);
+            menu.Connect();
+            Debug.Log("[Smart Camera Rotation] Ready");
         }
 
-        void LoadOptions()
+        void OptionsChanged()
         {
-            try
-            {
-                string folder = Path.GetDirectoryName(GetType().Assembly.Location);
-                string[] settings = File.ReadAllLines(Path.Combine(folder, "Options.csv"))[1].Split(';');
-                // Keep the original CSV layout. Click rotation needs no drag sensitivity.
-                KeyCode button = ParseKey(settings[1]);
-                float step = float.Parse(settings[2], CultureInfo.InvariantCulture);
-                KeyCode right = ParseKey(settings[3]);
-                KeyCode left = ParseKey(settings[4]);
-                reset = ParseKey(settings[5]);
-                rotate = button;
-                keyStep = step;
-                clockwise = right;
-                counterclockwise = left;
-            }
-            catch (Exception error)
-            {
-                Debug.LogWarning("[HorizontalCameraRotation] Using default controls. " + error.Message);
-            }
+            StopRotation();
+            options.Validate();
+            dirty = true;
+            saveAfter = Time.realtimeSinceStartup + 0.3f;
         }
 
-        static KeyCode ParseKey(string value)
+        void SaveIfDirty()
         {
-            return (KeyCode)Enum.Parse(typeof(KeyCode), value.Trim(), true);
+            if (!dirty) return;
+            dirty = false;
+            options.Save();
+        }
+
+        bool Tracking()
+        {
+            return options.TrackWhileHeld && Input.GetKey(options.Rotate);
         }
 
         static bool CanControl()
@@ -96,7 +84,7 @@ namespace HorizontalCameraRotation
         void FilterMouseMotion()
         {
             if (!rotatingCamera || InputState.currentUpdateType != InputUpdateType.Dynamic ||
-                !Input.GetKey(rotate) || !CanControl() || rotatingCamera != GameCamera.Instance ||
+                !Tracking() || !CanControl() || rotatingCamera != GameCamera.Instance ||
                 rotatingCamera.target != lockedCharacter) return;
             CharacterInputControl controls = CharacterInputControl.Instance;
             if (controls) MouseDelta.SetValue(controls, Vector2.zero);
@@ -104,8 +92,11 @@ namespace HorizontalCameraRotation
 
         void Update()
         {
-            bool resetPressed = Input.GetKeyDown(reset) && Input.GetKey(KeyCode.LeftControl);
-            bool pressed = rotate != KeyCode.None && Input.GetKeyDown(rotate);
+            if (dirty && Time.realtimeSinceStartup >= saveAfter) SaveIfDirty();
+            if (!options.Enabled) return;
+            bool resetPressed = options.Reset != KeyCode.None && Input.GetKeyDown(options.Reset) &&
+                (options.ResetModifier == KeyCode.None || Input.GetKey(options.ResetModifier));
+            bool pressed = aimSupported && options.Rotate != KeyCode.None && Input.GetKeyDown(options.Rotate);
             if (!resetPressed && !pressed && !rotatingCamera) return;
 
             GameCamera rig = GameCamera.Instance;
@@ -133,20 +124,21 @@ namespace HorizontalCameraRotation
                 yawChange = 0f;
             }
 
-            bool held = pressed || Input.GetKey(rotate);
+            bool held = Tracking();
             if (!held && initialTurnComplete)
             {
                 StopRotation();
                 return;
             }
-            if (held)
+            if (pressed || held)
             {
                 Vector3 direction = anchor - lockedCharacter.transform.position;
                 direction.y = 0f;
                 // Inside the point, the bearing is undefined. Resume with the speed
-                // limit even if the player crossed during the initial 0.2 seconds.
-                if (direction.sqrMagnitude <= NearRadius * NearRadius)
+                // limit even if the player crossed during the initial turn.
+                if (direction.sqrMagnitude <= options.NearRadius * options.NearRadius)
                 {
+                    if (!held) StopRotation();
                     initialTurnComplete = true;
                     return;
                 }
@@ -155,7 +147,7 @@ namespace HorizontalCameraRotation
                 float error = Vector3.SignedAngle(alignLeft ? -right : right, direction, Vector3.up);
                 if (initialTurnComplete)
                 {
-                    float limit = MaxTrackingSpeed * Time.unscaledDeltaTime;
+                    float limit = options.MaxTrackingSpeed * Time.unscaledDeltaTime;
                     rig.transform.eulerAngles += Vector3.up * Mathf.Clamp(error, -limit, limit);
                     return;
                 }
@@ -163,7 +155,8 @@ namespace HorizontalCameraRotation
             }
 
             // A quick release finishes only the original turn, with no further tracking.
-            float progress = (Time.unscaledTime - rotationStart) / RotationSeconds;
+            float progress = options.RotationSeconds <= 0f ? 1f :
+                (Time.unscaledTime - rotationStart) / options.RotationSeconds;
             float yaw = progress >= 1f ? yawChange : Mathf.SmoothStep(0f, yawChange, progress);
             rig.transform.eulerAngles += Vector3.up * (yaw - appliedYaw);
             appliedYaw = yaw;
@@ -182,7 +175,7 @@ namespace HorizontalCameraRotation
             // Use the same horizontal plane as Duckov's mouse aiming and camera tracking.
             Vector3 player = rig.target.transform.position + Vector3.up * 0.5f;
             Vector2 playerPixel = camera.WorldToScreenPoint(player);
-            if ((aim - playerPixel).sqrMagnitude <= CenterRadius * CenterRadius) return false;
+            if ((aim - playerPixel).sqrMagnitude <= options.CenterRadius * options.CenterRadius) return false;
 
             Ray ray = camera.ScreenPointToRay(aim);
             float distance;
@@ -203,14 +196,15 @@ namespace HorizontalCameraRotation
 
         void FixedUpdate()
         {
+            if (!options.Enabled) return;
             int step = 0;
-            if (clockwise != KeyCode.None && Input.GetKey(clockwise)) step++;
-            if (counterclockwise != KeyCode.None && Input.GetKey(counterclockwise)) step--;
+            if (options.Clockwise != KeyCode.None && Input.GetKey(options.Clockwise)) step++;
+            if (options.Counterclockwise != KeyCode.None && Input.GetKey(options.Counterclockwise)) step--;
             if (step == 0 || !CanControl()) return;
             GameCamera rig = GameCamera.Instance;
             if (!rig) return;
             StopRotation();
-            rig.transform.eulerAngles += Vector3.up * (step * keyStep);
+            rig.transform.eulerAngles += Vector3.up * (step * options.KeyStep);
         }
 
         void OnBeginRendering(ScriptableRenderContext context, Camera camera)
@@ -232,7 +226,7 @@ namespace HorizontalCameraRotation
             }
 
             InputManager input = LevelManager.Instance.InputManager;
-            if (!input || (!Input.GetKey(rotate) && (input.AimScreenPoint - lastAim).sqrMagnitude > 0.01f))
+            if (!input || (!Tracking() && (input.AimScreenPoint - lastAim).sqrMagnitude > 0.01f))
             {
                 pendingCamera = null;
                 return;
@@ -265,6 +259,9 @@ namespace HorizontalCameraRotation
         void Detach()
         {
             StopRotation();
+            if (menu != null) menu.Disconnect();
+            menu = null;
+            SaveIfDirty();
             InputSystem.onAfterUpdate -= FilterMouseMotion;
             RenderPipelineManager.beginCameraRendering -= OnBeginRendering;
             Camera.onPreCull -= UpdateAnchor;
