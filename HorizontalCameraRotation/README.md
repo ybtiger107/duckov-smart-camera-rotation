@@ -20,13 +20,13 @@
 - 고급 설정에서 중앙 무시 반경(기본 30px), 최대 추적 속도(540°/초), 최소 거리(0.25), 시계·반시계 방향 키와 회전 각도(3°)를 조절한다.
 - 모든 설정 기본값 복원 버튼은 초기화 조합키를 포함해 위 기본값으로 되돌린다.
 
-설정은 모든 세이브 슬롯이 공유한다. 처음 실행할 때만 기존 `Options.csv`를 읽어 `%USERPROFILE%\AppData\LocalLow\TeamSoda\Duckov\SmartCameraRotation.json`을 만든다. ModSetting 없이도 이 파일을 사용한다. 직접 편집할 때는 게임을 종료하고 키 이름에 Unity KeyCode(예: Mouse2, LeftControl, W, None)를 사용한다.
+설정은 모든 세이브 슬롯이 공유한다. 처음 실행할 때 `%USERPROFILE%\AppData\LocalLow\TeamSoda\Duckov\SmartCameraRotation.json`을 기본값으로 만든다. ModSetting 없이도 이 파일을 사용한다. 직접 편집할 때는 게임을 종료하고 키 이름에 Unity KeyCode(예: Mouse2, LeftControl, W, None)를 사용한다.
 
 ## 빌드와 설치
 
 PowerShell에서 `.\Build.ps1`을 실행한다. 기본 Steam 경로가 다르면 `-Managed`에 게임의 `Duckov_Data\Managed` 경로를 지정한다. 게임에 포함된 Newtonsoft.Json의 netstandard 2.0 참조와 게임의 2.1 버전 차이로 CS1701 경고가 나올 수 있다.
 
-기존 활성화 상태를 유지하기 위해 내부 이름은 `HorizontalCameraRotation`을 사용한다. 게임을 종료하고 `Duckov_Data\Mods\HorizontalCameraRotation`에 DLL과 `info.ini`를 복사한다. 기존 `Options.csv`가 있으면 덮어쓰지 않는다. CameraRotationControl은 동시에 켜지 않는다.
+기존 활성화 상태를 유지하기 위해 내부 이름은 `HorizontalCameraRotation`을 사용한다. 게임을 종료하고 `Duckov_Data\Mods\HorizontalCameraRotation`에 DLL과 `info.ini`를 복사한다. CameraRotationControl은 동시에 켜지 않는다.
 
 ## 창작마당 출시 초안
 
@@ -37,5 +37,5 @@ PowerShell에서 `.\Build.ps1`을 실행한다. 기본 Steam 경로가 다르면
 
 ## 출시 전 확인
 
-1. 실제 게임에서 ModSetting 유무, 설정 이관, 재시작, 16:9·21:9·32:9 화면을 확인한다. 다른 회전 모드와의 충돌 여부도 점검한다.
-2. [Leonon의 CameraRotationControl](https://steamcommunity.com/sharedfiles/filedetails/?id=3591182470) 출처를 명시하고 재사용 권한과 AI 사용 표시 요건을 확인한다. 게임 업로더가 공개로 설정할 수 있으므로 다국어 등록 방식과 공개 범위를 확인하고 게시 승인 후 업로드한다.
+1. 실제 게임에서 ModSetting 유무, 재시작, 16:9·21:9·32:9 화면을 확인한다. 다른 회전 모드와의 충돌 여부도 점검한다.
+2. [Leonon의 CameraRotationControl](https://steamcommunity.com/sharedfiles/filedetails/?id=3591182470) 모드는 아이디어 출처로 표기한다. 비교 결과 회전·추적·설정 코드는 새로 작성했고, 그대로 가져온 `Options.csv`와 읽기 코드는 출시 전에 삭제했다(2027-01-01 사용자 결정). AI 사용 표시 요건을 확인한다. 게임 업로더가 공개로 설정할 수 있으므로 다국어 등록 방식과 공개 범위를 확인하고 게시 승인 후 업로드한다.

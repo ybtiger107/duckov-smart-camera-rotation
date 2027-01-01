@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -46,11 +45,6 @@ namespace HorizontalCameraRotation
             if (!Enum.IsDefined(typeof(KeyCode), Counterclockwise)) Counterclockwise = KeyCode.None;
         }
 
-        static KeyCode ParseKey(string value)
-        {
-            return (KeyCode)Enum.Parse(typeof(KeyCode), value.Trim(), true);
-        }
-
         public static CameraOptions Load()
         {
             try
@@ -64,18 +58,6 @@ namespace HorizontalCameraRotation
                 }
 
                 var options = new CameraOptions();
-                string folder = Path.GetDirectoryName(typeof(CameraOptions).Assembly.Location);
-                string csv = Path.Combine(folder, "Options.csv");
-                if (File.Exists(csv))
-                {
-                    string[] row = File.ReadAllLines(csv)[1].Split(';');
-                    options.Rotate = ParseKey(row[1]);
-                    options.KeyStep = float.Parse(row[2], CultureInfo.InvariantCulture);
-                    options.Clockwise = ParseKey(row[3]);
-                    options.Counterclockwise = ParseKey(row[4]);
-                    options.Reset = ParseKey(row[5]);
-                    options.Validate();
-                }
                 options.Save();
                 return options;
             }
