@@ -43,3 +43,7 @@ PowerShell에서 `.\Build.ps1`을 실행한다. 기본 Steam 경로가 다르면
 1. 미확인: 재시작 후 설정 유지, ModSetting을 끈 상태, 21:9 외의 화면, 협동 플레이.
 2. [Leonon의 CameraRotationControl](https://steamcommunity.com/sharedfiles/filedetails/?id=3591182470)은 아이디어 출처로 표기한다. 비교 결과 회전·추적·설정 코드는 새로 작성했고, 그대로 가져온 `Options.csv`와 읽기 코드는 출시 전에 삭제했다(2027-01-01 사용자 결정).
 3. 출시 후 창작마당판을 구독하면 `Duckov_Data\Mods\HorizontalCameraRotation`의 로컬판을 삭제한다.
+
+## 라이선스
+
+코드는 [MIT](../LICENSE)로 공개한다. `publish/images`에 담긴 게임 화면의 권리는 게임 제작사에 있으며 MIT에 포함되지 않는다.
