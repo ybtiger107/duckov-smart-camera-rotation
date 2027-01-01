@@ -1,0 +1,30 @@
+title=Smart Camera Rotation
+h1=Haz clic para alinear. Mantén para seguir. Suelta para apuntar libremente.
+intro=Haz clic con la rueda del ratón en cualquier punto y la cámara girará hasta que quede a la misma altura que tu pato en la pantalla, a la izquierda o a la derecha. Sin arrastrar y sin pasarse de giro.
+how=Controles
+th1=Acción
+th2=Qué ocurre
+k1=Clic con la rueda
+d1=La cámara gira en 0,2 segundos para que el punto elegido quede a tu altura.
+k2=Mantener la rueda
+d2=La cámara sigue fijada a ese punto mientras te mueves. Sigue el punto, no a los enemigos ni al ratón.
+k3=Soltar la rueda
+d3=El seguimiento termina y vuelves a apuntar libremente.
+k4=Ctrl izquierdo + W
+d4=Vuelve al instante a la vista predeterminada.
+cap=Con la rueda pulsada: corres arriba y abajo, y el punto sigue a tu altura.
+why=¿Por qué a la misma altura?
+w1=La pantalla es más ancha que alta. Con el objetivo a tu altura ves más parte del camino hasta él, y es más fácil mantenerte a ti y al objetivo en pantalla.
+set=Configuración
+s0=El mod funciona por sí solo. Si también usas [url={URL_MODSETTING}]ModSetting[/url], puedes cambiarlo todo en la configuración del juego, en la pestaña de ajustes de mods:
+s1=Teclas para alinear y para restablecer la vista
+s2=Tiempo de giro de 0 (instantáneo) a 1 segundo
+s3=Seguimiento al mantener: activado o desactivado
+s4=Avanzado: zona muerta central, velocidad de seguimiento, distancia mínima y teclas que giran la cámara poco a poco
+s5=La configuración se comparte entre todas las partidas guardadas. El menú está en inglés, chino simplificado, coreano y japonés.
+com=Conviene saber
+c1=No lo uses junto con otro mod de rotación de cámara. Los dos girarían la cámara.
+c2=Creado y jugado en una pantalla 21:9 (2560 x 1080).
+c3=No se ha probado en cooperativo.
+cre=Créditos
+cr1=Inspirado en [url={URL_LEONON}]Camera Rotation Control[/url] de Leonon, donde la cámara se gira arrastrando. Si lo prefieres así, pruébalo.

@@ -1,0 +1,30 @@
+title=Smart Camera Rotation
+h1=Click to align. Hold to track. Release to aim freely.
+intro=Click the mouse wheel on any spot and the camera turns until that spot is level with your duck, to the left or to the right. No dragging, no overshooting.
+how=Controls
+th1=Input
+th2=What happens
+k1=Click the wheel
+d1=The camera turns in 0.2 seconds so that the spot you clicked is level with you.
+k2=Hold the wheel
+d2=The camera stays locked on that spot while you move. It follows the spot, not enemies and not your mouse.
+k3=Release the wheel
+d3=Tracking stops and you aim freely again.
+k4=Left Ctrl + W
+d4=Back to the default view at once.
+cap=Holding the wheel: you run up and down, the spot stays level.
+why=Why level?
+w1=Your screen is wider than it is tall. With a target level with you, you see more of the way to it, and it is easier to keep both yourself and the target in view.
+set=Settings
+s0=The mod works on its own. If you also use [url={URL_MODSETTING}]ModSetting[/url], you can change everything in the game's settings, in the mod settings tab:
+s1=Keys for aligning and for resetting the view
+s2=Rotation time from 0 (instant) to 1 second
+s3=Tracking while held, on or off
+s4=Advanced: center dead zone, tracking speed, minimum distance, and keys that turn the camera step by step
+s5=The settings are shared by all save slots. The menu is in English, Simplified Chinese, Korean and Japanese.
+com=Good to know
+c1=Do not use it together with another camera rotation mod. Both would turn the camera.
+c2=Made and played on a 21:9 screen (2560 x 1080).
+c3=Not tested in co-op.
+cre=Credits
+cr1=Inspired by [url={URL_LEONON}]Camera Rotation Control[/url] by Leonon, where you turn the camera by dragging. If you prefer that, try it.

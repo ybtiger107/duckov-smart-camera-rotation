@@ -1,0 +1,30 @@
+title=Smart Camera Rotation
+h1=Cliquez pour aligner. Maintenez pour suivre. Relâchez pour viser librement.
+intro=Cliquez avec la molette sur n'importe quel point : la caméra tourne jusqu'à ce qu'il soit à la même hauteur que votre canard à l'écran, à gauche ou à droite. Rien à faire glisser, aucun risque de trop tourner.
+how=Commandes
+th1=Action
+th2=Effet
+k1=Clic molette
+d1=La caméra tourne en 0,2 seconde pour que le point choisi soit à votre niveau.
+k2=Molette maintenue
+d2=La caméra reste calée sur ce point pendant vos déplacements. Elle suit le point, pas les ennemis ni la souris.
+k3=Molette relâchée
+d3=Le suivi s'arrête et vous visez de nouveau librement.
+k4=Ctrl gauche + W
+d4=Retour immédiat à la vue par défaut.
+cap=Molette maintenue : vous courez de haut en bas, le point reste à votre niveau.
+why=Pourquoi à la même hauteur ?
+w1=L'écran est plus large que haut. Quand la cible est à votre niveau, vous voyez mieux le chemin qui y mène, et il est plus facile de garder votre canard et la cible à l'écran.
+set=Paramètres
+s0=Le mod fonctionne seul. Si vous utilisez aussi [url={URL_MODSETTING}]ModSetting[/url], tout se règle dans les paramètres du jeu, dans l'onglet des paramètres de mods :
+s1=Touches d'alignement et de réinitialisation de la vue
+s2=Durée de rotation de 0 (immédiat) à 1 seconde
+s3=Suivi pendant l'appui : activé ou désactivé
+s4=Avancé : zone morte centrale, vitesse de suivi, distance minimale et touches pour tourner la caméra petit à petit
+s5=Les paramètres sont communs à toutes les sauvegardes. Le menu est en anglais, chinois simplifié, coréen et japonais.
+com=Bon à savoir
+c1=Ne l'utilisez pas avec un autre mod de rotation de caméra : les deux feraient tourner la caméra.
+c2=Conçu et joué sur un écran 21:9 (2560 x 1080).
+c3=Non testé en coopération.
+cre=Crédits
+cr1=Inspiré de [url={URL_LEONON}]Camera Rotation Control[/url] de Leonon, où l'on tourne la caméra en faisant glisser la souris. Si vous préférez cette méthode, essayez-le.

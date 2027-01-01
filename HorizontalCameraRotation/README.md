@@ -28,14 +28,18 @@ PowerShell에서 `.\Build.ps1`을 실행한다. 기본 Steam 경로가 다르면
 
 기존 활성화 상태를 유지하기 위해 내부 이름은 `HorizontalCameraRotation`을 사용한다. 게임을 종료하고 `Duckov_Data\Mods\HorizontalCameraRotation`에 DLL과 `info.ini`를 복사한다. CameraRotationControl은 동시에 켜지 않는다.
 
-## 창작마당 출시 초안
+## 창작마당 출시
 
-- **Click to align. Hold to track. Release to aim freely.**
-- 정사각형 검정 배경 중앙에 주황색 기본 조준선만 배치한다. 게임 원본 조준선과 사용 권한을 먼저 확인한다.
-- Steam BBCode로 핵심 기능, 조작표, 설정, 호환성, 출처를 정리한다. 실제 플레이 약 12초로 클릭, 이동 중 추적, 해제, 초기화를 보여준다.
-- 영어, 중국어 간체, 한국어, 일본어부터 준비한다. 이후 중국어 번체, 러시아어, 브라질 포르투갈어, 독일어, 프랑스어, 스페인어로 확대한다. 설정은 게임 언어를 따르고 미지원 언어는 영어로 표시한다.
+`publish/`에 페이지, 이미지, 번역, 업로드 도구가 있다. 업로드는 사용자가 직접 실행한다.
+
+- `python publish\publish.py preview --open`: 검사하고 모든 언어의 페이지를 로컬에 그린다.
+- `python publish\publish.py release --dry-run`: Steam에 연결하지 않고 검사와 단계만 확인한다.
+- `python publish\publish.py release`: 비공개 항목을 만들고 모드, 썸네일, 이미지, 11개 언어 페이지를 올린다. 공개 전환은 창작마당 페이지에서 직접 한다.
+- 설명 문구는 `publish/i18n/template.txt`와 언어별 파일에서 고친다. 설명 이미지는 항목의 갤러리에 올린 Steam 주소를 사용하며 각각 1MB 미만이어야 한다.
+- GIF는 2027-01-01 플레이 영상으로 만들었다. 제작 코드는 `publish/images/source`에 있다.
 
 ## 출시 전 확인
 
-1. 실제 게임에서 ModSetting 유무, 재시작, 16:9·21:9·32:9 화면을 확인한다. 다른 회전 모드와의 충돌 여부도 점검한다.
-2. [Leonon의 CameraRotationControl](https://steamcommunity.com/sharedfiles/filedetails/?id=3591182470) 모드는 아이디어 출처로 표기한다. 비교 결과 회전·추적·설정 코드는 새로 작성했고, 그대로 가져온 `Options.csv`와 읽기 코드는 출시 전에 삭제했다(2027-01-01 사용자 결정). AI 사용 표시 요건을 확인한다. 게임 업로더가 공개로 설정할 수 있으므로 다국어 등록 방식과 공개 범위를 확인하고 게시 승인 후 업로드한다.
+1. ModSetting 유무와 재시작 후 설정 유지를 확인한다. 21:9 외의 화면과 협동 플레이는 미확인이다.
+2. [Leonon의 CameraRotationControl](https://steamcommunity.com/sharedfiles/filedetails/?id=3591182470)은 아이디어 출처로 표기한다. 비교 결과 회전·추적·설정 코드는 새로 작성했고, 그대로 가져온 `Options.csv`와 읽기 코드는 출시 전에 삭제했다(2027-01-01 사용자 결정).
+3. 출시 후 창작마당판을 구독하면 `Duckov_Data\Mods\HorizontalCameraRotation`의 로컬판을 삭제한다.

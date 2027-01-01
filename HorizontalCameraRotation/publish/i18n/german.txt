@@ -1,0 +1,30 @@
+title=Smart Camera Rotation
+h1=Klicken zum Ausrichten. Halten zum Verfolgen. Loslassen zum freien Zielen.
+intro=Klicke mit dem Mausrad auf eine beliebige Stelle, und die Kamera dreht sich, bis diese Stelle links oder rechts auf einer Höhe mit deiner Ente liegt. Kein Ziehen, kein Überdrehen.
+how=Steuerung
+th1=Eingabe
+th2=Was passiert
+k1=Mausrad klicken
+d1=Die Kamera dreht sich in 0,2 Sekunden so, dass die angeklickte Stelle auf einer Höhe mit dir liegt.
+k2=Mausrad halten
+d2=Die Kamera bleibt auf diese Stelle ausgerichtet, während du dich bewegst. Sie folgt der Stelle, nicht Gegnern oder der Maus.
+k3=Mausrad loslassen
+d3=Die Verfolgung endet, und du zielst wieder frei.
+k4=Linke Strg + W
+d4=Sofort zurück zur Standardansicht.
+cap=Mausrad gehalten: Du läufst auf und ab, die Stelle bleibt auf deiner Höhe.
+why=Warum auf einer Höhe?
+w1=Dein Bildschirm ist breiter als hoch. Liegt das Ziel auf deiner Höhe, siehst du mehr vom Weg dorthin und behältst dich und das Ziel leichter im Bild.
+set=Einstellungen
+s0=Die Mod funktioniert allein. Wenn du auch [url={URL_MODSETTING}]ModSetting[/url] nutzt, kannst du alles in den Spieleinstellungen im Tab für Mod-Einstellungen ändern:
+s1=Tasten zum Ausrichten und zum Zurücksetzen der Ansicht
+s2=Drehzeit von 0 (sofort) bis 1 Sekunde
+s3=Verfolgen beim Halten: an oder aus
+s4=Erweitert: tote Zone in der Mitte, Verfolgungstempo, Mindestabstand und Tasten, die die Kamera schrittweise drehen
+s5=Die Einstellungen gelten für alle Spielstände. Das Menü gibt es auf Englisch, vereinfachtem Chinesisch, Koreanisch und Japanisch.
+com=Gut zu wissen
+c1=Nicht zusammen mit einer anderen Mod zur Kameradrehung verwenden. Sonst drehen beide die Kamera.
+c2=Auf einem 21:9-Bildschirm (2560 x 1080) erstellt und gespielt.
+c3=Nicht im Koop getestet.
+cre=Danksagung
+cr1=Inspiriert von [url={URL_LEONON}]Camera Rotation Control[/url] von Leonon, wo du die Kamera durch Ziehen drehst. Wenn dir das lieber ist, probiere es aus.

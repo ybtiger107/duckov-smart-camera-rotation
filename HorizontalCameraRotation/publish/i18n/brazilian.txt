@@ -1,0 +1,30 @@
+title=Smart Camera Rotation
+h1=Clique para alinhar. Segure para acompanhar. Solte para mirar livremente.
+intro=Clique com a roda do mouse em qualquer ponto e a câmera gira até que ele fique na mesma linha horizontal do seu pato, à esquerda ou à direita. Sem arrastar e sem girar demais.
+how=Controles
+th1=Comando
+th2=O que acontece
+k1=Clicar com a roda
+d1=A câmera gira em 0,2 segundo para que o ponto clicado fique nivelado com você.
+k2=Segurar a roda
+d2=A câmera continua presa a esse ponto enquanto você se move. Ela segue o ponto, não os inimigos nem o mouse.
+k3=Soltar a roda
+d3=O acompanhamento termina e você volta a mirar livremente.
+k4=Ctrl esquerdo + W
+d4=Volta na hora para a visão padrão.
+cap=Segurando a roda: você corre para cima e para baixo, e o ponto continua nivelado.
+why=Por que nivelar?
+w1=A tela é mais larga do que alta. Com o alvo nivelado com você, dá para ver mais do caminho até ele, e fica mais fácil manter você e o alvo na tela.
+set=Configurações
+s0=O mod funciona sozinho. Se você também usa o [url={URL_MODSETTING}]ModSetting[/url], pode mudar tudo nas configurações do jogo, na aba de configurações de mods:
+s1=Teclas para alinhar e para redefinir a visão
+s2=Tempo de rotação de 0 (instantâneo) a 1 segundo
+s3=Acompanhar enquanto segura: ligado ou desligado
+s4=Avançado: zona morta central, velocidade de acompanhamento, distância mínima e teclas que giram a câmera aos poucos
+s5=As configurações valem para todos os saves. O menu está em inglês, chinês simplificado, coreano e japonês.
+com=Bom saber
+c1=Não use junto com outro mod de rotação de câmera. Os dois girariam a câmera.
+c2=Feito e jogado em uma tela 21:9 (2560 x 1080).
+c3=Não testado no modo cooperativo.
+cre=Créditos
+cr1=Inspirado no [url={URL_LEONON}]Camera Rotation Control[/url], de Leonon, em que você gira a câmera arrastando. Se preferir assim, experimente.
