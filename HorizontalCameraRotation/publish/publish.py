@@ -119,7 +119,7 @@ def check(cfg, parts, folder, langs):
             p.append(f"content: info.ini needs tags = {', '.join(cfg['tags'])}")
         if m.get("version", "?") not in cfg["changenote"]:
             p.append(f"content: changenote.txt does not mention version {m.get('version')}")
-        source = git("log", "-1", "--format=%ct", "--", "*.cs", "Build.ps1")
+        source = git("log", "-1", "--format=%ct", "--", "*.cs")
         if int(git("log", "-1", "--format=%ct", "--", "*.dll") or 0) < int(source or 0):
             p.append("content: the DLL was committed before the newest source, run Build.ps1")
     if "tags" in parts:

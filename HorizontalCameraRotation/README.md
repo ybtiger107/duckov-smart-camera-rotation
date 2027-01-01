@@ -2,7 +2,7 @@
 
 ## 현재 버전 1.4.0
 
-게임에 설치했다. 1.3.0의 동작은 사용자가 확인했다. 1.4.0은 ModSetting을 켠 상태의 플레이 영상에서 정렬과 추적을 확인했다. 재시작 후 설정 유지와 ModSetting을 끈 상태는 확인하지 않고 출시하기로 했다(2027-01-02 사용자 결정). 2027-01-02에 [Steam 창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3867985428)에 공개했다.
+1.3.0의 동작은 사용자가 확인했다. 1.4.0은 ModSetting을 켠 상태의 플레이 영상에서 정렬과 추적을 확인했다. 재시작 후 설정 유지와 ModSetting을 끈 상태는 확인하지 않고 출시하기로 했다(2027-01-02 사용자 결정). 2027-01-02에 [Steam 창작마당](https://steamcommunity.com/sharedfiles/filedetails/?id=3867985428)에 공개했다.
 
 | 조작 | 동작 |
 | --- | --- |
@@ -26,7 +26,9 @@
 
 PowerShell에서 `.\Build.ps1`을 실행한다. 기본 Steam 경로가 다르면 `-Managed`에 게임의 `Duckov_Data\Managed` 경로를 지정한다. 게임에 포함된 Newtonsoft.Json의 netstandard 2.0 참조와 게임의 2.1 버전 차이로 CS1701 경고가 나올 수 있다.
 
-기존 활성화 상태를 유지하기 위해 내부 이름은 `HorizontalCameraRotation`을 사용한다. 게임을 종료하고 `Duckov_Data\Mods\HorizontalCameraRotation`에 DLL과 `info.ini`를 복사한다. CameraRotationControl은 동시에 켜지 않는다.
+업데이트를 시험할 때는 게임을 끄고 `.\Build.ps1 -Local`을 실행한다. 게임 모드 목록에 **Smart Camera Rotation (local)**로 설치되며 내부 이름이 `HorizontalCameraRotationLocal`이라 창작마당판과 구분된다. 두 판을 동시에 켜지 않는다. 설정 파일은 두 판이 함께 사용한다.
+
+창작마당판의 내부 이름은 `HorizontalCameraRotation`이다. 다른 카메라 회전 모드와 동시에 켜지 않는다.
 
 ## 창작마당 출시
 
@@ -42,7 +44,6 @@ PowerShell에서 `.\Build.ps1`을 실행한다. 기본 Steam 경로가 다르면
 
 1. 미확인: 재시작 후 설정 유지, ModSetting을 끈 상태, 21:9 외의 화면, 협동 플레이.
 2. [Leonon의 CameraRotationControl](https://steamcommunity.com/sharedfiles/filedetails/?id=3591182470)은 아이디어 출처로 표기한다. 비교 결과 회전·추적·설정 코드는 새로 작성했고, 그대로 가져온 `Options.csv`와 읽기 코드는 출시 전에 삭제했다(2027-01-01 사용자 결정).
-3. 출시 후 창작마당판을 구독하면 `Duckov_Data\Mods\HorizontalCameraRotation`의 로컬판을 삭제한다.
 
 ## 라이선스
 
