@@ -324,7 +324,7 @@ def draw(cfg, problems, version):
     return f"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Workshop preview</title>
 <style>{steam_page.STYLE}nav{{flex-wrap:wrap}}figure{{margin:0;text-align:center;font-size:12px}}</style><main>
 <p class=note>Local preview. An approximation of Steam's page, nothing was uploaded.</p>
-<div class=top><figure><img src="../images/0-thumbnail.gif"><figcaption>thumb-b (selected)</figcaption></figure>{others}</div>
+<div class=top><figure><img src="../images/0-thumbnail.gif"><figcaption>thumbnail</figcaption></figure>{others}</div>
 <div class=side>Tags: <span class=tag>{html.escape(', '.join(cfg['tags']))}</span><br>Version {html.escape(str(version))}{blocked}</div><br>
 <nav role=tablist>{tabs}</nav>{body}</main>
 <script>const b=[...document.querySelectorAll('nav button')],s=[...document.querySelectorAll('section')];

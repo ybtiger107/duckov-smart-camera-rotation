@@ -12,7 +12,15 @@ window.track2=async(w,fps,name,tol)=>{const W=2100,X=330,H=640,ar=H/W,y0=140,m=m
  for(let t=3.4;t<6.72;t+=1/fps)await m.P(t,Math.round(100/fps),X,y0,W,1.25,()=>over(s,1275,455,lerp(K,t)[0],460,1,X,y0));return m.done(name,tol)};
 window.fight2=async(w,fps,name,tol)=>{const W=2200,X=360,H=670,ar=H/W,y0=130,m=mk(w,ar);for(let t=575.2;t<578.0;t+=1/fps)await m.P(t,Math.round(100/fps),X,y0,W,1.5);m.L[m.L.length-1]=80;return m.done(name,tol)};
 window.ticks=(r,g,l,wd,col)=>{x.strokeStyle=col;x.lineWidth=wd;x.lineCap='round';for(let i=0;i<4;i++){x.save();x.translate(...r);x.rotate(i*Math.PI/2);x.beginPath();x.moveTo(g,0);x.lineTo(g+l,0);x.stroke();x.restore()}};
-window.thumbB=async()=>{const S=400,F=[],L=[];c.width=c.height=S;const dr=(ang,down)=>{x.fillStyle='#000';x.fillRect(0,0,S,S);const C=[95,S/2],R=215;x.save();x.translate(...C);x.rotate(ang);x.strokeStyle='#2b2f36';x.lineWidth=2;for(let g=-480;g<=480;g+=60){x.beginPath();x.moveTo(g,-480);x.lineTo(g,480);x.moveTo(-480,g);x.lineTo(480,g);x.stroke()}x.strokeStyle='#ff9a2e';x.lineWidth=8;x.lineCap='round';x.setLineDash([12,16]);x.beginPath();x.moveTo(42,0);x.lineTo(R-76,0);x.stroke();x.setLineDash([]);x.restore();x.fillStyle='#fff';x.beginPath();x.arc(...C,23,0,7);x.fill();const q=[C[0]+R*Math.cos(ang),C[1]+R*Math.sin(ang)];ticks(q,20,26,10,'#ff9a2e');if(down){x.lineWidth=6;x.beginPath();x.arc(...q,60,0,7);x.stroke()}F.push(x.getImageData(0,0,S,S).data)};
- const a0=-.62;dr(a0,0);L.push(90);dr(a0,1);L.push(25);for(let i=1;i<9;i++){const p=i/9,e=p*p*(3-2*p);dr(a0*(1-e),1);L.push(5)}dr(0,1);L.push(30);dr(0,0);L.push(130);await save('preview.png','image/png');return post(gif(F,L,S,S,0),'thumb-b.gif')};
-let PM=255;const p0=palette;window.palette=(f,m)=>p0(f,Math.min(m,PM));
-// await align(780,'1-align.gif'); PM=72; await track2(560,7.5,'2-track.gif',34); PM=128; await fight2(640,10,'3-fight.gif',28); PM=255; await thumbB()
+window.mark=(s,tx,ty,down,X0,y0)=>{const bx=(tx-X0)*s,by=(ty-y0)*s;x.save();if(down){x.strokeStyle='#ff9a2e';x.lineWidth=2.5;x.beginPath();x.arc(bx,by,21,0,7);x.stroke()}x.translate(bx,by-48);x.beginPath();x.roundRect(-12,-18,24,36,12);x.fillStyle='rgba(0,0,0,.75)';x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.beginPath();x.roundRect(-3,-12,6,12,3);x.fillStyle=down?'#ff9a2e':'#888';x.fill();x.restore()};
+window.thumb=async(name,T)=>{const S=400,X=200,W=1160,y0=-40,s=S/W,m=mk(S,1),FF=FA();FF[FF.length-1][1]=220;
+ for(const [t,d,dn] of FF){const [a,b]=lerp(KA,t),level=t>=394.2;await seek(t);c.width=c.height=S;x.fillStyle='#000020';x.fillRect(0,0,S,S);x.imageSmoothingQuality='high';x.filter='brightness(1.35)';x.drawImage(v,X,0,W,1080,0,-y0*s,S,1080*s);x.filter='none';
+  // hide the HUD: countdown at the top left, bars and slots at the bottom
+  x.fillStyle='#000020';x.fillRect(0,0,(345-X)*s,(118-y0)*s);const g=x.createLinearGradient(0,(830-y0)*s,0,(880-y0)*s);g.addColorStop(0,'rgba(0,0,32,0)');g.addColorStop(1,'rgba(0,0,32,1)');x.fillStyle=g;x.fillRect((630-X)*s,(830-y0)*s,S,S);
+  // while tilted the line would run through the text, so it only shows when level
+  if(level)over(s,1275,455,a,b,1,X,y0,1);else mark(s,a,b,dn,X,y0);
+  x.font=`900 ${T.size}px "Microsoft YaHei"`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';T.lines.forEach((q,i)=>{const py=T.y+i*T.size*1.1;x.lineWidth=T.size/7;x.strokeStyle='#000';x.strokeText(q,T.x,py);x.fillStyle=i?'#ff9a2e':'#fff';x.fillText(q,T.x,py)});
+  m.F.push(x.getImageData(0,0,S,S).data);m.L.push(d);if(level)await save('preview.png','image/png')}
+ return m.done(name,12)};
+window.PM=255;window.p0=window.p0||palette;window.palette=(f,m)=>p0(f,Math.min(m,PM));
+// await align(780,'1-align.gif'); PM=72; await track2(560,7.5,'2-track.gif',34); PM=128; await fight2(640,10,'3-fight.gif',28); PM=255; await thumb('0-thumbnail.gif',{lines:['点滚轮','转视角'],size:70,x:208,y:240})
